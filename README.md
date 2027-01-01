@@ -59,3 +59,22 @@ Interactive API documentation will be available at:
 
 - `GET /health` — Service health check
 - `GET /api/auth/me` — Protected endpoint; validates `Authorization: Bearer <token>` and returns user claims (`uid`, `email`, `name`).
+
+---
+
+## Deployment (Vercel)
+
+This service deploys as its own Vercel project (Python/FastAPI serverless
+function via `api/index.py`, all routes rewritten to it in `vercel.json`).
+
+Set these environment variables in the Vercel project (names only; never
+commit values): `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`,
+`FIREBASE_PRIVATE_KEY`, `GOOGLE_GENERATIVE_AI_API_KEY`, and `CORS_ORIGINS`
+(comma-separated, include the deployed UI origin).
+
+Notes:
+- Current endpoints are request/response only, which fits serverless.
+  Future real-time speech/websocket features will need a timeout review
+  (Vercel function duration limits) or a separate long-lived service.
+- `GET /health` works without Firebase configuration; protected routes
+  require the Firebase service-account variables above.
